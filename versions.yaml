@@ -1,9 +1,9 @@
 cnpg:
   # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-  - "16.15"
+  - "16.16"
   # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-  - "17.11"
+  - "17.12"
 vectorchord:
-  - "0.4.3"
+  - "1.1.1"
 pgvectors:
   - "v0.3.0"

@@ -31,6 +31,16 @@ apiVersion: postgresql.cnpg.io/v1
 +        - CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
 ```
 
+## Updating VectorChord
+
+Switching to an image with a newer VectorChord does not update the extension inside the database. After the new image is running, connect to the database and run:
+
+```sql
+ALTER EXTENSION vchord UPDATE;
+```
+
+Then reindex as described in the [immich docs](https://docs.immich.app/administration/postgres-standalone#updating-vectorchord). Take a backup first.
+
 ## Building
 
 To build the Dockerfile locally, you need to pass the `CNPG_TAG`, `PGVECTORS_TAG` and `VECTORCHORD_TAG` args. For example:  
