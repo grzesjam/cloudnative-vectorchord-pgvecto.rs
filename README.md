@@ -18,7 +18,7 @@ apiVersion: postgresql.cnpg.io/v1
  spec:
    (...)
 -  imageName: ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.5-v0.3.0@sha256:be3f025d79aa1b747817f478e07e71be43236e14d00d8a9eb3914146245035ba
-+  imageName: ghcr.io/duvholt/cloudnative-vectorchord-pgvecto.rs:16-0.3.0-v0.3.0@sha256:0456bb83c28ce3f3815b7ae5e2dfc5e21c3483b13ed30af4d6c46e56808e0b06
++  imageName: ghcr.io/grzesjam/cloudnative-vectorchord-pgvecto.rs:16.16-1.1.1-v0.3.0@sha256:9fb447ff8c9bea1102d0e36b97976fe9b93a97372594ef33583158ef742fb658
    postgresql:
      shared_preload_libraries:
        - "vectors.so"
@@ -30,6 +30,19 @@ apiVersion: postgresql.cnpg.io/v1
          - CREATE EXTENSION IF NOT EXISTS "vectors";
 +        - CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
 ```
+
+## Image tags
+
+Images are published to `ghcr.io/grzesjam/cloudnative-vectorchord-pgvecto.rs` for Postgres 16 and 17. Tags:
+
+| Tag | Example | Notes |
+|---|---|---|
+| `<postgres>-<vectorchord>-<pgvecto.rs>` | `17.12-1.1.1-v0.3.0` | Fully pinned, recommended |
+| `<major>-<vectorchord>-<pgvecto.rs>` | `17-1.1.1-v0.3.0` | Latest Postgres minor for that combination |
+| `<postgres>` | `17.12` | Moving tag |
+| `<major>` | `17` | Moving tag |
+
+Current versions are listed in [`versions.yaml`](versions.yaml).
 
 ## Updating VectorChord
 
@@ -44,4 +57,4 @@ Then reindex as described in the [immich docs](https://docs.immich.app/administr
 ## Building
 
 To build the Dockerfile locally, you need to pass the `CNPG_TAG`, `PGVECTORS_TAG` and `VECTORCHORD_TAG` args. For example:  
-`docker build . --build-arg="CNPG_TAG=16.9" --build-arg="PGVECTORS_TAG=0.3.0" --build-arg="VECTORCHORD_TAG=0.3.0"` 
+`docker build . --build-arg="CNPG_TAG=16.16" --build-arg="PGVECTORS_TAG=v0.3.0" --build-arg="VECTORCHORD_TAG=1.1.1"` 
